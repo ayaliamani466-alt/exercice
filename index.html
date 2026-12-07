@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma galerie de photos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #fceef2;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #b45b79;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        figure {
+            margin: 0;
+            padding: 10px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #00000020;
+            transition: transform 0.3s;
+        }
+
+        figure:hover {
+            transform: scale(1.03);
+        }
+
+        figure:focus {
+            outline: 4px solid #b45b79;
+            outline-offset: 3px;
+        }
+
+        figure img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        figcaption {
+            text-align: center;
+            padding: 12px 5px;
+            font-weight: bold;
+            color: #8c4560;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+        }
+
+        @media (max-width: 700px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 450px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Ma galerie de photos</h1>
+        <p class="description">
+            Découvrez six magnifiques photos de la nature.
+            Utilisez la souris ou le clavier pour explorer la galerie.
+        </p>
+    </header>
+
+    <main>
+        <section class="gallery" aria-label="Galerie de photos">
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e"
+                     alt="Un magnifique lac entouré de montagnes">
+                <figcaption>Le lac et les montagnes</figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+                     alt="Paysage naturel avec une grande étendue de verdure">
+                <figcaption>La beauté de la nature</figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8"
+                     alt="Le soleil se levant sur un paysage naturel">
+                <figcaption>Le lever du soleil</figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+                     alt="Un lac bleu entouré de montagnes verdoyantes">
+                <figcaption>Le lac bleu</figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e"
+                     alt="Une forêt verte avec des rayons de soleil">
+                <figcaption>La forêt verte</figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b"
+                     alt="De hautes montagnes sous un ciel magnifique">
+                <figcaption>Les hautes montagnes</figcaption>
+            </figure>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>Projet final JavaScript - Coursera</p>
+    </footer>
+
+    <script>
+
+        // Fonction pour ajouter les événements de la souris
+        function upDate(previewPic) {
+            console.log("Événement de la souris détecté");
+
+            console.log(previewPic.querySelector("img").alt);
+
+            previewPic.style.border = "3px solid #b45b79";
+        }
+
+        // Fonction pour retirer le style
+        function undo() {
+            console.log("La souris a quitté l'image");
+
+            let figures = document.querySelectorAll("figure");
+
+            figures.forEach(function(figure) {
+                figure.style.border = "none";
+            });
+        }
+
+        // Événement lorsque la page est chargée
+        function addTabFocus() {
+
+            console.log("La page est chargée");
+
+            let figures = document.querySelectorAll("figure");
+
+            for (let i = 0; i < figures.length; i++) {
+
+                console.log("Ajout de tabindex à la figure " + i);
+
+                figures[i].setAttribute("tabindex", "0");
+
+                // Événement de la souris
+                figures[i].addEventListener("mouseover", function() {
+                    upDate(this);
+                });
+
+                figures[i].addEventListener("mouseleave", undo);
+
+                // Événement du clavier
+                figures[i].addEventListener("focus", function() {
+                    upDate(this);
+                });
+
+                figures[i].addEventListener("blur", undo);
+            }
+        }
+
+        window.addEventListener("load", addTabFocus);
+
+    </script>
+
+</body>
+</html>
